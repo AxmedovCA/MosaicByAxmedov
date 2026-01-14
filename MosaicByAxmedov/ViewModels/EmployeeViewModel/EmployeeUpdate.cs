@@ -1,0 +1,21 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MosaicByAxmedov.ViewModels.EmployeeViewModel
+{
+	public class EmployeeUpdate
+	{
+		public int Id { get; set; }
+		[Required]
+		[MaxLength(256)]
+		[MinLength(3)]
+		public string Name { get; set; } = string.Empty;
+		[Required]
+		[MinLength(5)]
+		[MaxLength(1024)]
+		public string Description { get; set; } = string.Empty;
+		[Required]
+		public int PositionId { get; set; } 
+		[Required]
+		public IFormFile? Image { get; set; }
+	}
+}
