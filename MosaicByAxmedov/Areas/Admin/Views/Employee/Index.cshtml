@@ -1,0 +1,38 @@
+﻿@using MosaicByAxmedov.ViewModels.EmployeeViewModel
+@model List<EmployeeGetVM>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Image</th>
+            <th scope="col">Position</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    
+            @foreach(var emp in Model)
+            {
+            <tr>
+         
+                <th scope="row">@emp.Id</th>
+                <td>@emp.Name</td>
+                <td>@emp.Description</td>
+                <td>
+                    <img src="~/assets/images/@emp.ImagePath" />
+                </td>
+                <td>@emp.PositionName</td>
+
+                <td>
+                    <a asp-action ="Update" asp-route-id="@emp.Id" class="btn btn-warning">Update</a>
+                    <a asp-action="Delete" asp-route-id="@emp.Id" class="btn btn-danger">>Delete</a>
+                </td>
+            </tr>
+            }
+            
+      
+        
+    </tbody>
+</table>
